@@ -2,7 +2,7 @@ set ACTIVEMQ_DATA=D:\Dev\ActiveMQData
 activemq.bat start
 
 
-DLQ configuration:
+    DLQ configuration:
         <destinationPolicy>
             <policyMap>
               <policyEntries>
@@ -18,7 +18,7 @@ DLQ configuration:
         </destinationPolicy>
 
 
-Authorization configuration:
+    Authorization configuration:
         <plugins>
               <jaasAuthenticationPlugin configuration="activemq" />
              <authorizationPlugin>
@@ -64,7 +64,7 @@ name space:     http://camel.apache.org/schema/spring http://camel.apache.org/sc
    </bean> 
 
 
-Mysql configuration:
+    Mysql configuration:
         <persistenceAdapter>
                 <!--  for mysql-ds below, add attribute: dataSource="#mysql-ds" -->
                  <jdbcPersistenceAdapter dataDirectory="${activemq.data}" dataSource="#mysql-ds" useDatabaseLock="true"
