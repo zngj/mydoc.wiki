@@ -13,17 +13,11 @@
     crontab -e
     netstat -tunlp
     cat wechat_access_log.2016-07-21.log |awk '{print $11}'|sort -n|uniq -c|sort -rn
+    查ip : ip a
+    查DNS nameserver:  cat /etc/resolv.conf
+    查路由: traceroute
 
 
-查ip
-ip a
-
-
-查DNS, nameserver
-cat /etc/resolv.conf
-
-查路由
-traceroute
 
 
 
