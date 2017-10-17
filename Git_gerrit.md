@@ -1,3 +1,41 @@
+### 安装git server
+login as root:
+wget https://www.kernel.org/pub/software/scm/git/git-2.6.2.tar.gz
+tar zxvf git-2.6.2.tar.gz
+cd git-2.6.2
+./configure
+make
+make install
+whereis git
+cd /opt/
+mkdir /opt/git/
+chgrp git git
+chmod 774 git
+groupadd git
+useradd -g git git
+passwd git       #(git1234)
+vim /etc/event.d/local-git-daemon     #(with below content)
+start on startup
+stop on shutdown
+exec /usr/local/bin/git daemon \
+    --export-all --enable=upload-pack --enable=upload-archive --enable=receive-pack  \
+    --user=git --group=git \
+    --reuseaddr \
+    --base-path=/opt/git 
+respawn
+
+login as git:
+cd /opt/git
+mkdir zjez.git
+cd zjez.git
+git init --bare
+
+login as root:
+/usr/local/bin/git daemon --export-all --enable=upload-pack --enable=upload-archive --enable=receive-pack --user=git --group=git --reuseaddr --base-path=/opt/git
+
+
+
+### gerrit
 java -jar gerrit.war init -d /usr/local/gerrit
 
 
@@ -46,6 +84,19 @@ Push tag:    refs/tags/*     Create Reference
 
 
 
+git config remote.origin.push refs/heads/develop:refs/for/develop
 
 #########git wiki
 gollum
+
+
+
+### 安装nexus repo server
+tar zxvf nexus-2.11.4-01-bundle.tar.gz
+mv nexus-2.11.4-01 /usr/local/nexus
+export RUN_AS_USER=root
+/usr/local/nexus/bin/nexus start
+
+访问http://10.45.130.212:8081/nexus/   （默认用户名：admin      密码： admin123）
+
+
