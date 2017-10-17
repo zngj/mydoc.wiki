@@ -1,3 +1,49 @@
+### HDFS setup
+
+	1. download stable version and tar -xzvf
+	2. edit etc/hadoop/hadoop-env.sh
+	# set to the root of your Java installation
+	export JAVA_HOME=/usr/java/latest
+
+
+	Use the following:
+	etc/hadoop/core-site.xml:
+	<configuration>
+		<property>
+			<name>fs.defaultFS</name>
+			<value>hdfs://localhost:9000</value>
+		</property>
+		<property>
+			<name>hadoop.tmp.dir</name>
+			<value>/home/vagrant/data/hadoop-tmp</value>
+		</property>
+	</configuration>
+	etc/hadoop/hdfs-site.xml:
+	<configuration>
+		<property>
+			<name>dfs.replication</name>
+			<value>1</value>
+		</property>
+	</configuration>
+
+
+
+	1. Format the filesystem:
+	$ bin/hdfs namenode -format
+
+	2. Start NameNode daemon and DataNode daemon:
+	$ sbin/start-dfs.sh
+
+
+
+
+	1. Browse the web interface for the NameNode; by default it is available at:
+
+		* NameNode - http://localhost:50070/
+
+
+
+
 ### Hbase setup
 	conf/hbase-env.sh 改JAVA_HOME
 	conf/hbase-site.xml 加
