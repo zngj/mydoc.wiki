@@ -1,3 +1,24 @@
+### Hbase setup
+	conf/hbase-env.sh 改JAVA_HOME
+	conf/hbase-site.xml 加
+	<configuration>
+	  <property>
+		<name>hbase.rootdir</name>
+		<value>file:///home/vagrant/data/hbase</value>
+	  </property>
+	  <property>
+		<name>hbase.zookeeper.property.dataDir</name>
+		<value>/home/vagrant/data/zookeeper</value>
+	  </property>
+	</configuration>
+
+	conf/hbase-site.xml   need to configurate as distributed
+	<property>
+	  <name>hbase.cluster.distributed</name>
+	  <value>true</value>
+	</property>
+
+
 
 
 balance_switch true
