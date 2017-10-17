@@ -1,4 +1,5 @@
-###2015 年底点滴：
+### 2015 年底点滴
+
 团队:
 1. 编写入门指南，使新人能快速搭建环境
 2. 安装配置nexus repo server, 将项目的repository指向team repository
@@ -48,4 +49,4 @@ xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.sprin
 
 
 
-###xxx
+### xxx
