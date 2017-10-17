@@ -12,6 +12,14 @@
     cat /var/log/mysqld.log|grep temporar
 
 
+
+
+### DB
+create user 'amdb'@'%' identified by 'amdb';
+grant all on amdb.* to 'amdb'@'%'  identified by 'amdb'  with grant option;
+CREATE DATABASE `amdb` DEFAULT CHARACTER SET utf8 COLLATE utf8_general_ci;
+
+
     mysql -uroot -peBbTH9sY7.X9
      ALTER USER 'root'@'localhost' IDENTIFIED BY 'kDt5.dPwqdx-2qC';
      GRANT ALL PRIVILEGES ON *.* TO 'cgasdate'@'%' IDENTIFIED BY 'asdFud.3Adte!' WITH GRANT OPTION;
