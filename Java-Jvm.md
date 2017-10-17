@@ -9,3 +9,5 @@ arallelRemarkEnabled -XX:CMSFullGCsBeforeCompaction=3  -XX:+UseCMSCompactAtFullC
 dgc.server.gcInterval=3600000 -Dsun.lang.ClassLoader.allowArraySyntax=true -XX:+HeapDumpOnOutOfMemoryError  -XX:HeapDumpPath=/u01/apptmp"
 
 
+看线程栈：
+jstack %pid%
